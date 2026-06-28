@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Expense Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation (Optional if it's a SPA dashboard, let's make it a clean top bar or sidebar) -->
+        <header class="glass-header">
+            <div class="logo-container">
+                <img src="TRACKER LOGO.jpeg" alt="Tracker Logo" class="logo-img" onerror="this.src='images.png'">
+                <h1>Tracker</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline" id="manage-budget-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Budgets
+                </button>
+                <button class="btn btn-primary" id="add-transaction-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    New Transaction
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <!-- Summary Cards -->
+            <section class="summary-section">
+                <div class="summary-card balance-card glass-panel">
+                    <h3>Total Balance</h3>
+                    <p class="amount" id="total-balance">$0.00</p>
+                    <span class="subtitle">Updated just now</span>
+                </div>
+                <div class="summary-card income-card glass-panel">
+                    <div class="card-header">
+                        <div class="icon-box icon-green">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                        </div>
+                        <h3>Total Income</h3>
+                    </div>
+                    <p class="amount" id="total-income">$0.00</p>
+                    <span class="subtitle" id="income-count">0 Transactions</span>
+                </div>
+                <div class="summary-card expense-card glass-panel">
+                    <div class="card-header">
+                        <div class="icon-box icon-red">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+                        </div>
+                        <h3>Total Expenses</h3>
+                    </div>
+                    <p class="amount" id="total-expense">$0.00</p>
+                    <span class="subtitle" id="expense-count">0 Transactions</span>
+                </div>
+            </section>
+
+            <div class="main-grid">
+                <!-- Transactions List -->
+                <section class="transactions-section glass-panel">
+                    <div class="section-header">
+                        <h2>Recent Transactions</h2>
+                        <button class="btn-text" id="export-btn">Export CSV</button>
+                    </div>
+                    <div class="transactions-list" id="transactions-list">
+                        <!-- Transactions will be dynamically inserted here -->
+                        <div class="empty-state">No transactions yet.</div>
+                    </div>
+                </section>
+
+                <!-- Right Sidebar (Budgets & Charts) -->
+                <aside class="sidebar-section">
+                    <div class="budgets-panel glass-panel">
+                        <div class="section-header">
+                            <h2>Monthly Budgets</h2>
+                        </div>
+                        <div class="budgets-list" id="budgets-list">
+                            <!-- Budget items will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    
+    <!-- Add Transaction Modal -->
+    <div class="modal-overlay" id="transaction-modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Transaction</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="type-toggle">
+                    <button class="toggle-btn active" data-type="expense" id="toggle-expense">Expense</button>
+                    <button class="toggle-btn" data-type="income" id="toggle-income">Income</button>
+                </div>
+                
+                <form id="transaction-form">
+                    <input type="hidden" id="tx-id">
+                    <div class="form-group">
+                        <label>Title / Description</label>
+                        <input type="text" id="tx-title" required placeholder="e.g. Grocery Shopping">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Amount ($)</label>
+                            <input type="number" id="tx-amount" step="0.01" min="0" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="tx-date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="tx-category" required>
+                            <!-- Options populated dynamically based on type -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Notes (Optional)</label>
+                        <textarea id="tx-notes" rows="2" placeholder="Any extra details..."></textarea>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Budgets Modal -->
+    <div class="modal-overlay" id="budget-modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Budget Settings</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="budget-form">
+                    <div class="form-grid" id="budget-inputs">
+                        <!-- Inputs generated dynamically -->
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Budgets</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
